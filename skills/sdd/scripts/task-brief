@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Extract one task's full text from a unified spec into a file the
+# implementer reads in one call, so the task text never has to be pasted
+# through the controller's context.
+#
+# Usage: task-brief SPEC_FILE TASK_NUMBER [OUTFILE]
+# Default OUTFILE: <repo-root>/.sdd/<spec-basename>/task-<N>-brief.md
+# (per spec and per worktree; concurrent runs of the SAME spec in the same
+# working tree share it).
+set -euo pipefail
+
+if [ $# -lt 2 ] || [ $# -gt 3 ]; then
+  echo "usage: task-brief SPEC_FILE TASK_NUMBER [OUTFILE]" >&2
+  exit 2
+fi
+
+spec=$1
+n=$2
+[ -f "$spec" ] || { echo "no such spec file: $spec" >&2; exit 2; }
+
+if [ $# -eq 3 ]; then
+  out=$3
+else
+  # Invoke via bash rather than direct exec: some extractors strip Unix exec bits.
+  dir=$("${BASH:-bash}" "$(cd "$(dirname "$0")" && pwd)/sdd-workspace" "$spec")
+  out="$dir/task-${n}-brief.md"
+fi
+
+awk -v n="$n" '
+  /^```/ { infence = !infence }
+  !infence && /^#+[ \t]+Task[ \t]+[0-9]+/ {
+    intask = ($0 ~ ("^#+[ \t]+Task[ \t]+" n "([^0-9]|$)"))
+  }
+  intask { print }
+' "$spec" > "$out"
+
+if [ ! -s "$out" ]; then
+  echo "task ${n} not found in ${spec} (no heading matching 'Task ${n}')" >&2
+  exit 3
+fi
+
+echo "wrote ${out}: $(wc -l < "$out" | tr -d ' ') lines"

@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Resolve and ensure the working-tree directory SDD uses for one spec's
+# short-lived artifacts: task briefs, implementer reports, review packages,
+# and the progress ledger. Print the spec workspace directory's absolute path.
+#
+# One directory per spec (.sdd/<spec-basename>/) so a follow-up
+# spec in the same working tree can never read or overwrite another spec's
+# artifacts. A stale ledger misread as current progress makes controllers
+# skip whole task sequences — spec-scoping removes that failure structurally.
+#
+# Basename slugs collide when two specs share a filename (docs/alpha/spec.md
+# vs docs/beta/spec.md), so each workspace records its owning spec's path in
+# a spec-path marker (repo-relative in-repo, absolute outside). A workspace
+# owned by a different spec is skipped and the slug disambiguated with the
+# spec's parent-directory name, then a counter.
+#
+# The workspace lives in the working tree (not under .git/) because agents
+# often treat .git/ as a protected path and deny writes there — which blocks
+# an implementer subagent from writing its report file. A self-ignoring
+# .gitignore at .sdd/ keeps every spec's workspace out of `git status` and
+# out of accidental commits without modifying any tracked file.
+#
+# Single source of truth for the workspace location, so task-brief and
+# review-package cannot drift to different directories.
+#
+# Usage: sdd-workspace SPEC_FILE
+set -euo pipefail
+
+if [ $# -ne 1 ]; then
+  echo "usage: sdd-workspace SPEC_FILE" >&2
+  exit 2
+fi
+
+spec=$1
+[ -f "$spec" ] || { echo "no such spec file: $spec" >&2; exit 2; }
+
+slug=$(basename "$spec" .md)
+[ -n "$slug" ] && [ "$slug" != "." ] && [ "$slug" != ".." ] \
+  || { echo "cannot derive a workspace name from: $spec" >&2; exit 2; }
+
+root=$(git rev-parse --show-toplevel)
+base="$root/.sdd"
+
+# Normalize the spec path (physical directory, so relative/absolute/../
+# spellings of one spec compare equal) and express it as the marker value:
+# repo-relative when the spec lives under the repo root, absolute otherwise.
+spec_dir=$(CDPATH= cd -- "$(dirname "$spec")" && pwd -P)
+spec_abs="$spec_dir/$(basename "$spec")"
+case "$spec_abs" in
+  "$root"/*) spec_id=${spec_abs#"$root"/} ;;
+  *)         spec_id=$spec_abs ;;
+esac
+
+# True when the workspace at $1 is (or becomes) this spec's: an existing
+# marker must name this spec; a missing marker means a new workspace, and
+# the spec claims it by writing one.
+owns() {
+  if [ -e "$1/spec-path" ]; then
+    [ "$(cat "$1/spec-path")" = "$spec_id" ]
+  else
+    mkdir -p "$1"
+    printf '%s\n' "$spec_id" > "$1/spec-path"
+  fi
+}
+
+dir="$base/$slug"
+if ! owns "$dir"; then
+  parent=$(basename "$spec_dir")
+  dir="$base/$slug-$parent"
+  if ! owns "$dir"; then
+    n=2
+    while ! owns "$base/$slug-$parent-$n"; do n=$((n + 1)); done
+    dir="$base/$slug-$parent-$n"
+  fi
+fi
+
+printf '*\n' > "$base/.gitignore"
+CDPATH= cd -- "$dir" && pwd
