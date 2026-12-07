@@ -1,6 +1,6 @@
 # ek-workflow
 
-A vendor-neutral collection of 20 agent workflow skills owned locally and symlinked into whichever coding harnesses you use (**Claude Code**, **OpenCode**, **Antigravity**, and **Hermes**).
+A vendor-neutral collection of 20 agent workflow skills owned locally and symlinked into whichever coding harnesses you use (**Claude Code**, **OpenCode**, **Antigravity**, **Hermes**, **Codex CLI**, **Cursor**, **GitHub Copilot**, **Windsurf**, or `~/.agents/skills/`).
 
 No single agent vendor owns the workflow: you maintain one canonical repository and link it into every tool on your machine.
 
@@ -28,13 +28,14 @@ cd ~/projects/ek-workflow
 ./link.sh
 ```
 
-`./link.sh` auto-detects installed harnesses (`~/.claude`, `~/.config/opencode`, `~/.gemini/config`, `~/.hermes/skills`) and symlinks every skill in `skills/`.
+`./link.sh` auto-detects installed harnesses (`~/.claude`, `~/.config/opencode`, `~/.gemini/config`, `~/.hermes/skills`, `~/.codex`, `~/.cursor`, `~/.copilot`, `~/.windsurf`) and symlinks every skill in `skills/`.
 
 Options:
 
 ```bash
 ./link.sh --dry-run               # Preview symlinks without modifying disk
-./link.sh --claude --opencode     # Target specific harnesses only
+./link.sh --codex --cursor        # Target specific harnesses only
+./link.sh --agents                # Opt-in: link into ~/.agents/skills/ (universal fallback)
 ./link.sh --force                 # Replace existing non-symlink directories
 ```
 
