@@ -130,8 +130,8 @@ your path and complete them in order.
 
 **Architectural:**
 1. **Explore project context** — check files, docs, recent commits, and existing helpers/seams
-2. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
-3. **Propose 2-3 approaches** — with trade-offs and your recommendation
+2. **Run `grilling` interview** — invoke the `grilling` skill to map the design tree in rounds (looking up repo/environment facts yourself rather than asking the user) until the frontier is empty and shared understanding is confirmed
+3. **Propose 2-3 approaches** — with trade-offs and your recommendation (skip if already settled during `grilling`)
 4. **Present design** — in sections scaled to their complexity, get user approval after each section
 5. **Write unified spec** — write the single self-contained build spec (following repo-defined spec path/template when present, otherwise `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`) and commit
 6. **Spec self-review** — inline check for placeholders, contradictions, verified seams, consistent `### Task N:` interfaces, review-focus coverage, and scope
@@ -150,7 +150,7 @@ digraph brainstorming {
     "Investigate; report recommendation" [shape=doublecircle];
     "Implement via normal workflow (no spec file)" [shape=doublecircle];
     "Explore project context" [shape=box];
-    "Ask clarifying questions" [shape=box];
+    "Run grilling (design-tree rounds)" [shape=box];
     "Propose 2-3 approaches" [shape=box];
     "Present design sections" [shape=box];
     "User approves design?" [shape=diamond];
@@ -169,8 +169,8 @@ digraph brainstorming {
     "Human approves?" -> "Investigate; report recommendation" [label="spike: yes"];
     "Human approves?" -> "Implement via normal workflow (no spec file)" [label="bounded: yes"];
     "Hidden complexity? Upgrade path" -> "Classify: spike / bounded / architectural";
-    "Explore project context" -> "Ask clarifying questions";
-    "Ask clarifying questions" -> "Propose 2-3 approaches";
+    "Explore project context" -> "Run grilling (design-tree rounds)";
+    "Run grilling (design-tree rounds)" -> "Propose 2-3 approaches";
     "Propose 2-3 approaches" -> "Present design sections";
     "Present design sections" -> "User approves design?";
     "User approves design?" -> "Present design sections" [label="no, revise"];
@@ -197,9 +197,9 @@ is the whole process.
 - Check out the current project state first (files, docs, recent commits)
 - Before asking detailed questions, assess scope: if the request describes multiple independent subsystems (e.g., "build a platform with chat, file storage, billing, and analytics"), flag this immediately. Don't spend questions refining details of a project that needs to be decomposed first.
 - If the project is too large for a single spec, help the user decompose into sub-projects: what are the independent pieces, how do they relate, what order should they be built? Then brainstorm the first sub-project through the normal design flow. Each sub-project gets its own spec → implementation cycle.
-- For appropriately-scoped projects, ask questions one at a time to refine the idea
-- Prefer multiple choice questions when possible, but open-ended is fine too
-- Only one question per message - if a topic needs more exploration, break it into multiple questions
+- For appropriately-scoped projects:
+  - **Architectural:** invoke the `grilling` skill to map the design tree in rounds (asking the full settled frontier per round with recommended answers, and looking up facts yourself) until the frontier is empty and shared understanding is confirmed.
+  - **Bounded:** ask a few concise clarifying questions (one at a time, preferring multiple choice) before presenting the short in-chat design.
 - Focus on understanding: purpose, constraints, success criteria
 
 **Exploring approaches:**
