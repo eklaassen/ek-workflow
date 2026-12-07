@@ -39,6 +39,8 @@ Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md
 - `{BASE_SHA}` - Starting commit
 - `{HEAD_SHA}` - Ending commit
 
+**No subagent tool?** If your current harness cannot spawn subagents, inspect `git diff $BASE_SHA..$HEAD_SHA` directly in-session using the full checklist in [code-reviewer.md](code-reviewer.md), and label the output as a single-context self-review rather than an independent review seat.
+
 **3. Act on feedback:**
 - Fix Critical issues immediately
 - Fix Important issues before proceeding

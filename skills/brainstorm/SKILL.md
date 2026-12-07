@@ -272,4 +272,6 @@ After the self-review passes, ask the user to review the written spec and choose
 >
 > For this spec I recommend **<choice>**, because <one sentence based on task count, interface coupling, and risk>."
 
+*(If your current harness cannot spawn subagents, recommend **Direct / Native** or **Stop here**.)*
+
 Wait for the user's response. If they request changes, make them and re-run the self-review. Only proceed once the user approves.

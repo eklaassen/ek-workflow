@@ -25,7 +25,7 @@ Word each question so "yes" accepts your recommended answer.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
+Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it (or run read-only file/search tools directly if your harness has no subagent tool); don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
 
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
 
@@ -39,5 +39,6 @@ Once the frontier is empty and the user confirms shared understanding:
   1. **Subagent-driven (`/sdd`)** — fresh implementer + task reviewer per `### Task N:` block, then final branch review
   2. **Direct / Native** — implement the ordered tasks sequentially in this session with TDD and a final code review
   3. **Stop here (spec-only PR / handoff)** — finish with the committed spec ready for a fresh session or cheaper model
+  *(If your current harness cannot spawn subagents, recommend **Direct / Native** or **Stop here**.)*
 
 Never start writing product code before the user reviews and approves the spec and selects a handoff path.

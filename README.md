@@ -1,8 +1,8 @@
 # ek-workflow
 
-A vendor-neutral collection of 20 agent workflow skills owned locally and symlinked into whichever coding harnesses you use (**Claude Code**, **OpenCode**, **Antigravity**, **Hermes**, **Codex CLI**, **Cursor**, **GitHub Copilot**, **Windsurf**, or `~/.agents/skills/`).
+A vendor-neutral collection of 20 agent workflow skills owned locally and linked (or copied) into whichever coding harnesses you use (**Claude Code**, **OpenCode**, **Antigravity**, **Hermes**, **Codex CLI**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Replit**, or `~/.agents/skills/`).
 
-No single agent vendor owns the workflow: you maintain one canonical repository and link it into every tool on your machine.
+No single agent vendor owns the workflow: you maintain one canonical repository and link it into every tool on your machine. All 20 skills degrade gracefully on harnesses without subagent support.
 
 ## Core Workflow
 
@@ -36,7 +36,16 @@ Options:
 ./link.sh --dry-run               # Preview symlinks without modifying disk
 ./link.sh --codex --cursor        # Target specific harnesses only
 ./link.sh --agents                # Opt-in: link into ~/.agents/skills/ (universal fallback)
-./link.sh --force                 # Replace existing non-symlink directories
+./link.sh --project . --copy      # Copy into <project>/.agents/skills/ (Replit / cloud containers)
+./link.sh --force                 # Replace existing entries at destination
+```
+
+**Replit / ephemeral cloud workspace one-liner:**
+
+```bash
+git clone --depth 1 https://gitlab.com/eklaassen/ek-workflow.git /tmp/ek-workflow \
+  && /tmp/ek-workflow/link.sh --project . --copy \
+  && rm -rf /tmp/ek-workflow
 ```
 
 ## Included Skills (20)

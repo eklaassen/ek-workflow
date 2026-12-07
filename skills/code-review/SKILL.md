@@ -73,6 +73,8 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
+**No subagent tool?** If your current harness cannot spawn subagents, run the two axes sequentially as two distinct passes in the current session — **Pass 1: Standards + Fowler smell baseline** (against the standards files and diff), then **Pass 2: Spec compliance** (re-reading the spec fresh against the diff). Keep `## Standards` and `## Spec` separate in step 5 without merging or reranking findings, and note that both passes ran in a single context.
+
 ### 5. Aggregate
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).

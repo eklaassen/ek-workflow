@@ -57,6 +57,14 @@ digraph when_to_use {
 - Costs a fresh context per task and per review; inline costs one context plus one final reviewer
 - Both run in this session, share the same spec workspace and ledger, and never pause between tasks
 
+### Single-Agent Fallback (No Subagent Tool)
+
+If your current harness cannot spawn subagents, do not abort — keep the same spec-first discipline sequentially in the current session:
+
+1. Run the same Setup (`using-git-worktrees`, `bash scripts/sdd-workspace SPEC_FILE`, `.sdd/<spec-basename>/progress.md` ledger, and pre-flight conflict table).
+2. For each `### Task N:` block in order: generate the brief (`bash scripts/task-brief SPEC_FILE N`), implement via red-green TDD, commit, generate `bash scripts/review-package SPEC_FILE BASE HEAD`, and run a structured self-review pass against `./task-reviewer-prompt.md` (fixing any Critical/Important gaps before moving to Task `N+1`).
+3. After all tasks complete, run `bash scripts/review-package SPEC_FILE MERGE_BASE HEAD`, review the full branch diff against `../requesting-code-review/code-reviewer.md` (explicitly noting in your report that it ran in a single context), delete the `.sdd/` workspace, and run `finishing-a-development-branch`.
+
 ## The Process
 
 ```dot
