@@ -22,31 +22,58 @@ No single agent vendor owns the workflow: you maintain one canonical repository 
 
 ## Quick Start
 
+Run the interactive installation wizard with zero dependencies using `npx` (also works with `pnpx` or `bunx`):
+
+```bash
+npx github:eklaassen/ek-workflow
+```
+
+Or via `curl | bash` (clones to `~/projects/ek-workflow` by default, override with `EK_WORKFLOW_DIR`):
+
+```bash
+curl -fsSL https://gitlab.com/eklaassen/ek-workflow/-/raw/main/install.sh | bash
+# GitHub mirror:
+# curl -fsSL https://raw.githubusercontent.com/eklaassen/ek-workflow/main/install.sh | bash
+```
+
+Or clone directly and run locally:
+
 ```bash
 git clone https://gitlab.com/eklaassen/ek-workflow.git ~/projects/ek-workflow
 cd ~/projects/ek-workflow
-./link.sh
+./install.sh
 ```
 
-`./link.sh` auto-detects installed harnesses (`~/.claude`, `~/.config/opencode`, `~/.gemini/config`, `~/.hermes/skills`, `~/.codex`, `~/.cursor`, `~/.copilot`, `~/.windsurf`) and symlinks every skill in `skills/`.
+The wizard walks through **Scope** (Global vs Project/Replit), auto-detected **Harnesses** (`~/.claude`, `~/.config/opencode`, `~/.gemini/config`, `~/.hermes/skills`, `~/.codex`, `~/.cursor`, `~/.copilot`, `~/.windsurf`, plus opt-in `~/.agents/skills/`), **Skills** (all 20 or individual multi-select), and **Method** (Symlink vs Copy). Press `Enter` through the steps to accept smart defaults.
 
-Options:
+**Non-interactive CLI flags:**
 
 ```bash
-./link.sh --dry-run               # Preview symlinks without modifying disk
-./link.sh --codex --cursor        # Target specific harnesses only
-./link.sh --agents                # Opt-in: link into ~/.agents/skills/ (universal fallback)
-./link.sh --project . --copy      # Copy into <project>/.agents/skills/ (Replit / cloud containers)
-./link.sh --force                 # Replace existing entries at destination
+ek-workflow -y                                         # Accept detected harnesses & defaults
+ek-workflow -y --dry-run                               # Preview planned links without changes
+ek-workflow -y --agents claude,opencode                # Target specific harnesses only
+ek-workflow -y --skills brainstorm,grilling,sdd        # Install selected skills only
+ek-workflow -y --scope project --project . --method copy  # Copy into ./.agents/skills/
+ek-workflow --list                                     # List all skills and detected harnesses
 ```
 
 **Replit / ephemeral cloud workspace one-liner:**
+
+```bash
+npx github:eklaassen/ek-workflow -y --project . --method copy
+```
+
+Or without Node.js, using the shell fallback:
 
 ```bash
 git clone --depth 1 https://gitlab.com/eklaassen/ek-workflow.git /tmp/ek-workflow \
   && /tmp/ek-workflow/link.sh --project . --copy \
   && rm -rf /tmp/ek-workflow
 ```
+
+**Shell-only fallback (`./link.sh`):** When Node.js >= 18 isn't installed, `./install.sh` automatically falls back to `./link.sh`, which also supports `--dry-run`, `--force`, `--copy`, `--project <dir>`, and per-harness flags (`--claude`, `--opencode`, `--antigravity`, `--hermes`, `--codex`, `--cursor`, `--copilot`, `--windsurf`, `--agents`).
+
+Alternative: you can also install via skills.sh with `npx skills add eklaassen/ek-workflow`.
 
 ## Included Skills (20)
 

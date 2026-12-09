@@ -1,0 +1,39 @@
+{
+  "name": "ek-workflow",
+  "version": "1.0.0",
+  "description": "Vendor-neutral collection of 20 agent workflow skills with an interactive installer",
+  "type": "module",
+  "license": "MIT",
+  "author": "Elliott Klaassen",
+  "bin": {
+    "ek-workflow": "./bin/install.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "link.sh",
+    "install.sh",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/eklaassen/ek-workflow.git"
+  },
+  "homepage": "https://gitlab.com/eklaassen/ek-workflow",
+  "keywords": [
+    "ai",
+    "agents",
+    "skills",
+    "workflow",
+    "claude-code",
+    "opencode",
+    "codex",
+    "cursor",
+    "copilot",
+    "windsurf"
+  ]
+}
