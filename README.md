@@ -22,10 +22,12 @@ No single agent vendor owns the workflow: you maintain one canonical repository 
 
 ## Quick Start
 
-Run the interactive installation wizard with zero dependencies using `npx` (also works with `pnpx` or `bunx`):
+Run the interactive installation wizard with zero dependencies using `npx` (also works with `pnpx`, `bunx`, or `npm i -g ek-workflow`):
 
 ```bash
-npx github:eklaassen/ek-workflow
+npx ek-workflow
+# Or straight from GitHub without npm:
+# npx github:eklaassen/ek-workflow
 ```
 
 Or via `curl | bash` (clones to `~/projects/ek-workflow` by default, override with `EK_WORKFLOW_DIR`):
@@ -60,7 +62,7 @@ ek-workflow --list                                     # List all skills and det
 **Replit / ephemeral cloud workspace one-liner:**
 
 ```bash
-npx github:eklaassen/ek-workflow -y --project . --method copy
+npx ek-workflow -y --project . --method copy
 ```
 
 Or without Node.js, using the shell fallback:
