@@ -30,6 +30,13 @@ npx ek-workflow
 # npx github:eklaassen/ek-workflow
 ```
 
+Or install via Homebrew:
+
+```bash
+brew install eklaassen/tap/ek-workflow
+ek-workflow
+```
+
 Or via `curl | bash` (clones to `~/projects/ek-workflow` by default, override with `EK_WORKFLOW_DIR`):
 
 ```bash
