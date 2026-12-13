@@ -1,24 +1,25 @@
 ---
 name: visual-companion
-description: "Spin up a local browser-based HTML companion to show mockups, diagrams, and interactive visual options during design or review."
+description: "Spin up a local browser-based HTML companion for non-UI visuals: architecture, data-flow and state diagrams, conceptual A/B option cards, and greenfield aesthetic direction cards. Product UI screens belong to design-canvas."
 disable-model-invocation: true
 ---
 
 # Visual Companion Guide
 
-Browser-based visual brainstorming companion for showing mockups, diagrams, and options.
+Browser-based visual brainstorming companion for showing diagrams and visual option cards.
+
+> **Designing product UI?** Screens, user flows, responsive layouts, component states, and PR UI handoffs go to `design-canvas`, which uses the repo's design system (`design-system` creates one). This companion does not produce UI handoffs.
 
 ## When to Use
 
 Decide per-question, not per-session. The test: **would the user understand this better by seeing it than reading it?**
 
-**Use the browser** when the content itself is visual:
+**Use the browser** when the content itself is visual and is not a product screen:
 
-- **UI mockups** — wireframes, layouts, navigation structures, component designs
-- **Architecture diagrams** — system components, data flow, relationship maps
-- **Side-by-side visual comparisons** — comparing two layouts, two color schemes, two design directions
-- **Design polish** — when the question is about look and feel, spacing, visual hierarchy
-- **Spatial relationships** — state machines, flowcharts, entity relationships rendered as diagrams
+- **Architecture diagrams** — system components, relationship maps
+- **Data-flow and state diagrams** — state machines, flowcharts, entity relationships
+- **Conceptual A/B option cards** — approaches that are easier to compare drawn than described
+- **Greenfield aesthetic cards** — palette, type, or mood directions, when `design-system` calls for them
 
 **Use the terminal** when the content is text or tabular:
 
@@ -28,7 +29,7 @@ Decide per-question, not per-session. The test: **would the user understand this
 - **Technical decisions** — API design, data modeling, architectural approach selection
 - **Clarifying questions** — anything where the answer is words, not a visual preference
 
-A question *about* a UI topic is not automatically a visual question. "What kind of wizard do you want?" is conceptual — use the terminal. "Which of these wizard layouts feels right?" is visual — use the browser.
+A question *about* a visual topic is not automatically a visual question. "What should the pipeline guarantee?" is conceptual — use the terminal. "Which of these two data-flow shapes is right?" is visual — use the browser. "Which layout should this screen have?" is product UI — use `design-canvas`.
 
 ## How It Works
 
@@ -40,7 +41,7 @@ The server watches a directory for HTML files and serves the newest one to the b
 
 ```bash
 # Start AFTER the user approves the companion. --open auto-opens their browser on
-# the first screen; --project-dir persists mockups and enables same-port restart.
+# the first screen; --project-dir persists screens and enables same-port restart.
 bash scripts/start-server.sh --project-dir /path/to/project --open
 
 # Returns: {"type":"server-started","port":52341,
@@ -61,7 +62,7 @@ without repeating it.
 
 **Finding connection info:** The server writes its startup JSON to `$STATE_DIR/server-info`. If you launched the server in the background and didn't capture stdout, read that file to get the URL and port. When using `--project-dir`, check `<project>/.visual-companion/` for the session directory.
 
-**Note:** Pass the project root as `--project-dir` so mockups persist in `.visual-companion/` (which auto-creates `.visual-companion/.gitignore` containing `*`) and survive server restarts. Without it, files go to `/tmp` and get cleaned up.
+**Note:** Pass the project root as `--project-dir` so screens persist in `.visual-companion/` (which auto-creates `.visual-companion/.gitignore` containing `*`) and survive server restarts. Without it, files go to `/tmp` and get cleaned up.
 
 **Launching the server by platform:**
 
@@ -113,14 +114,14 @@ Use `--url-host` to control what hostname is printed in the returned URL JSON.
 
 1. **Check server is alive**, then **write HTML** to a new file in `screen_dir`:
    - **Required: confirm the server is alive before referring to the URL or pushing a screen.** Check that `$STATE_DIR/server-info` exists and `$STATE_DIR/server-stopped` does not. If it has shut down, restart it with `start-server.sh` using the **same `--project-dir`** — it reuses the same port, so the user's open tab reconnects on its own (it shows a "paused" overlay while the server is down) and you don't need to send a new URL. The server auto-exits after 4 hours idle (configurable with `--idle-timeout-minutes`).
-   - Use semantic filenames: `platform.html`, `visual-style.html`, `layout.html`
+   - Use semantic filenames: `architecture.html`, `data-flow.html`, `direction.html`
    - **Never reuse filenames** — each screen gets a fresh file
    - Use your file-creation tool — **never use cat/heredoc** (dumps noise into terminal)
    - Server automatically serves the newest file
 
 2. **Tell user what to expect and end your turn:**
    - Remind them of the URL (every step, not just first)
-   - Give a brief text summary of what's on screen (e.g., "Showing 3 layout options for the homepage")
+   - Give a brief text summary of what's on screen (e.g., "Showing 3 shapes for the ingest pipeline")
    - Ask them to respond in the terminal: "Take a look and let me know what you think. Click to select an option if you'd like."
 
 3. **On your next turn** — after the user responds in the terminal:
@@ -128,7 +129,7 @@ Use `--url-host` to control what hostname is printed in the returned URL JSON.
    - Merge with the user's terminal text to get the full picture
    - The terminal message is the primary feedback; `state_dir/events` provides structured interaction data
 
-4. **Iterate or advance** — if feedback changes current screen, write a new file (e.g., `layout-v2.html`). Only move to the next question when the current step is validated.
+4. **Iterate or advance** — if feedback changes current screen, write a new file (e.g., `data-flow-v2.html`). Only move to the next question when the current step is validated.
 
 5. **Unload when returning to terminal** — when the next step doesn't need the browser (e.g., a clarifying question, a tradeoff discussion), push a waiting screen to clear the stale content:
 
@@ -150,22 +151,22 @@ Write just the content that goes inside the page. The server wraps it in the fra
 **Minimal example:**
 
 ```html
-<h2>Which layout works better?</h2>
-<p class="subtitle">Consider readability and visual hierarchy</p>
+<h2>Which pipeline shape fits?</h2>
+<p class="subtitle">Consider failure handling and latency</p>
 
 <div class="options">
   <div class="option" data-choice="a" onclick="toggleSelect(this)">
     <div class="letter">A</div>
     <div class="content">
-      <h3>Single Column</h3>
-      <p>Clean, focused reading experience</p>
+      <h3>Direct call</h3>
+      <p>API writes straight to the worker</p>
     </div>
   </div>
   <div class="option" data-choice="b" onclick="toggleSelect(this)">
     <div class="letter">B</div>
     <div class="content">
-      <h3>Two Column</h3>
-      <p>Sidebar navigation with main content</p>
+      <h3>Queue</h3>
+      <p>API enqueues, workers pull and retry</p>
     </div>
   </div>
 </div>
@@ -204,7 +205,7 @@ The frame template provides these CSS classes for your content:
 ```html
 <div class="cards">
   <div class="card" data-choice="design1" onclick="toggleSelect(this)">
-    <div class="card-image"><!-- mockup content --></div>
+    <div class="card-image"><!-- diagram or direction sample --></div>
     <div class="card-body">
       <h3>Name</h3>
       <p>Description</p>
@@ -213,12 +214,12 @@ The frame template provides these CSS classes for your content:
 </div>
 ```
 
-### Mockup container
+### Diagram container
 
 ```html
 <div class="mockup">
-  <div class="mockup-header">Preview: Dashboard Layout</div>
-  <div class="mockup-body"><!-- your mockup HTML --></div>
+  <div class="mockup-header">Data flow: ingest</div>
+  <div class="mockup-body"><!-- your diagram HTML or inline SVG --></div>
 </div>
 ```
 
@@ -240,19 +241,6 @@ The frame template provides these CSS classes for your content:
 </div>
 ```
 
-### Mock elements (wireframe building blocks)
-
-```html
-<div class="mock-nav">Logo | Home | About | Contact</div>
-<div style="display: flex;">
-  <div class="mock-sidebar">Navigation</div>
-  <div class="mock-content">Main content area</div>
-</div>
-<button class="mock-button">Action Button</button>
-<input class="mock-input" placeholder="Input field">
-<div class="placeholder">Placeholder area</div>
-```
-
 ### Typography and sections
 
 - `h2` — page title
@@ -266,9 +254,9 @@ The frame template provides these CSS classes for your content:
 When the user clicks options in the browser, their interactions are recorded to `$STATE_DIR/events` (one JSON object per line). The file is cleared automatically when you push a new screen.
 
 ```jsonl
-{"type":"click","choice":"a","text":"Option A - Simple Layout","timestamp":1706000101}
-{"type":"click","choice":"c","text":"Option C - Complex Grid","timestamp":1706000108}
-{"type":"click","choice":"b","text":"Option B - Hybrid","timestamp":1706000115}
+{"type":"click","choice":"a","text":"Option A - Direct call","timestamp":1706000101}
+{"type":"click","choice":"c","text":"Option C - Event log","timestamp":1706000108}
+{"type":"click","choice":"b","text":"Option B - Queue","timestamp":1706000115}
 ```
 
 The full event stream shows the user's exploration path — they may click multiple options before settling. The last `choice` event is typically the final selection, but the pattern of clicks can reveal hesitation or preferences worth asking about.
@@ -277,18 +265,18 @@ If `$STATE_DIR/events` doesn't exist, the user didn't interact with the browser 
 
 ## Design Tips
 
-- **Scale fidelity to the question** — wireframes for layout, polish for polish questions
-- **Explain the question on each page** — "Which layout feels more professional?" not just "Pick one"
+- **Scale fidelity to the question** — boxes and arrows for structure, polish only for aesthetic direction
+- **Explain the question on each page** — "Which shape handles a worker crash better?" not just "Pick one"
 - **Iterate before advancing** — if feedback changes current screen, write a new version
 - **2-4 options max** per screen
-- **Use real content when it matters** — for a photography portfolio, use actual images (Unsplash). Placeholder content obscures design issues.
-- **Keep mockups simple** — focus on layout and structure, not pixel-perfect design
+- **Use real names** — label boxes with the actual components, tables, and states
+- **Keep diagrams simple** — show the parts that differ between options
 
 ## File Naming
 
-- Use semantic names: `platform.html`, `visual-style.html`, `layout.html`
+- Use semantic names: `architecture.html`, `data-flow.html`, `direction.html`
 - Never reuse filenames — each screen must be a new file
-- For iterations: append version suffix like `layout-v2.html`, `layout-v3.html`
+- For iterations: append version suffix like `data-flow-v2.html`, `data-flow-v3.html`
 - Server serves newest file by modification time
 
 ## Cleaning Up
@@ -297,7 +285,7 @@ If `$STATE_DIR/events` doesn't exist, the user didn't interact with the browser 
 bash scripts/stop-server.sh $SESSION_DIR
 ```
 
-If the session used `--project-dir`, mockup files persist in `.visual-companion/` for later reference. Only `/tmp` sessions get deleted on stop.
+If the session used `--project-dir`, screen files persist in `.visual-companion/` for later reference. Only `/tmp` sessions get deleted on stop.
 
 ## Reference
 

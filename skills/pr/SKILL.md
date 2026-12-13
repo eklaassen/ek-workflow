@@ -159,7 +159,7 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 Concrete evidence that the change works. Show a before and after.
 
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
+Screenshots are S-tier - when the environment is set up for it and the change is visual. If the work went through `design-canvas`, its PNG exports (the repo's canvas export command, or headless Chrome artboard captures) are ready-made visual evidence; export them before the deck is pruned, and pair them with a screenshot of the built UI.
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
 

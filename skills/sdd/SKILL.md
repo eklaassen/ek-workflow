@@ -166,6 +166,11 @@ Read the unified spec (`SPEC_FILE`) once — noting its objective, contracts,
 — and create a todo per task. The spec's contract and acceptance sections are
 the binding authority if any task block conflicts with them.
 
+A `## Design Reference` section, when present, is one of those binding
+contracts: its artboards, settled decisions, Kit Gaps, and differences. So
+are the repo's `DESIGN.md` and `docs/agents/design-canvas.md` for any task
+that touches UI.
+
 Before dispatching Task 1, scan the spec once for conflicts, writing down
 what you checked as you check it:
 
@@ -173,6 +178,13 @@ what you checked as you check it:
 - `Review Focus` items that are not yet pinned to a covering task
 - anything the spec explicitly mandates that the review rubric treats as a
   defect (a test that asserts nothing, verbatim duplication of a logic block)
+- when the spec has a `## Design Reference`: `### Open Review Comments` lists
+  `0` open items (and `tmp/canvas-comments.json` has none for that `deckId`;
+  it is untracked, so look in the checkout where the deck was reviewed if this
+  worktree lacks it); every Kit Gap is produced by a task that comes before the
+  tasks consuming it; and a tracked `Prune on PR merge` deck has a cleanup
+  task, unless a repo-documented retention rule says otherwise (an untracked
+  Tier 3 deck under `tmp/` needs none)
 
 The scan's output is a table, not a verdict. One row for every pair of tasks
 that share a file or an interface: the two tasks, what one produces against
@@ -263,7 +275,10 @@ and fix-round diffs need it.
   task fits in the project; (2) the brief path, introduced as "read this
   first — it is your requirements, with the exact values to use verbatim";
   (3) relevant `Seams & Interfaces`, `Review Focus` invariants, and decisions
-  from earlier tasks that the brief cannot know; (4) your resolution of any
+  from earlier tasks that the brief cannot know — for a UI task, the relevant
+  `## Design Reference` entries (target artboard IDs, breakpoints, settled
+  decisions, Kit Gaps, differences) and the styling and wrapper rules from
+  `DESIGN.md` / `docs/agents/design-canvas.md`; (4) your resolution of any
   ambiguity you noticed in the brief; (5) the report-file path and report
   contract. Exact values (numbers, magic strings, signatures, test cases)
   stay in the brief and spec. Never make a subagent read the whole spec file
@@ -335,7 +350,8 @@ needed.
   constraints, seams, and review-focus invariants from the spec.
 - The spec-constraints block you hand the reviewer is its attention
   lens. Copy the binding requirements verbatim from the spec's contracts,
-  `Seams & Interfaces`, and `Review Focus` sections: exact values, exact
+  `Seams & Interfaces`, `Review Focus`, and (for UI tasks) `## Design Reference`
+  sections: exact values, exact
   formats, and the stated relationships between components ("same layout as X",
   "matches Y"). The reviewer's template already carries the process rules (YAGNI,
   test hygiene, review method) — this block is for what THIS project's spec demands.

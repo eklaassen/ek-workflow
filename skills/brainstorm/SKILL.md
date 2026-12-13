@@ -89,6 +89,13 @@ When in doubt between two paths, take the heavier one. The ratchet is
 one-way: hidden complexity discovered mid-task upgrades the path —
 stop, say so, and step up. Nothing downgrades mid-task.
 
+**Bounded UI ratchet:** if a UI change turns out to need a primitive the
+design system lacks (a Kit Gap), or multi-screen or multi-state layout
+decisions, upgrade to Architectural, or run a focused `design-canvas`
+deck and get it approved before implementing. On the Bounded path keep
+its `## Design Reference` with the in-chat design, and remove a tracked
+feature deck as the last implementation step.
+
 ## Anti-Pattern: "Too Simple To Need Approval"
 
 Every path ends with your human partner approving the required design
@@ -133,10 +140,11 @@ your path and complete them in order.
 2. **Run `grilling` interview** — invoke the `grilling` skill to map the design tree in rounds (looking up repo/environment facts yourself rather than asking the user) until the frontier is empty and shared understanding is confirmed
 3. **Propose 2-3 approaches** — with trade-offs and your recommendation (skip if already settled during `grilling`)
 4. **Present design** — in sections scaled to their complexity, get user approval after each section
-5. **Write unified spec** — write the single self-contained build spec (following repo-defined spec path/template when present, otherwise `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`) and commit
-6. **Spec self-review** — inline check for placeholders, contradictions, verified seams, consistent `### Task N:` interfaces, review-focus coverage, and scope
-7. **User reviews written spec** — ask user to review the spec file and choose how to proceed before writing code
-8. **Transition per user choice** — execute via `sdd`, direct/native implementation, or stop for spec-only handoff
+5. **UI-design gate (`design-canvas`)** — meaningful UI work only: get the deck approved with `0` open review comments before writing the spec (see **UI-design gate** below)
+6. **Write unified spec** — write the single self-contained build spec (following repo-defined spec path/template when present, otherwise `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`) and commit
+7. **Spec self-review** — inline check for placeholders, contradictions, verified seams, consistent `### Task N:` interfaces, review-focus coverage, and scope
+8. **User reviews written spec** — ask user to review the spec file and choose how to proceed before writing code
+9. **Transition per user choice** — execute via `sdd`, direct/native implementation, or stop for spec-only handoff
 
 ## Process Flow
 
@@ -154,6 +162,8 @@ digraph brainstorming {
     "Propose 2-3 approaches" [shape=box];
     "Present design sections" [shape=box];
     "User approves design?" [shape=diamond];
+    "Meaningful UI work?" [shape=diamond];
+    "UI-design gate (design-canvas)\n0 open comments" [shape=box];
     "Write unified spec" [shape=box];
     "Spec self-review\n(fix inline)" [shape=box];
     "User reviews spec\nand chooses handoff?" [shape=diamond];
@@ -174,7 +184,10 @@ digraph brainstorming {
     "Propose 2-3 approaches" -> "Present design sections";
     "Present design sections" -> "User approves design?";
     "User approves design?" -> "Present design sections" [label="no, revise"];
-    "User approves design?" -> "Write unified spec" [label="yes"];
+    "User approves design?" -> "Meaningful UI work?" [label="yes"];
+    "Meaningful UI work?" -> "UI-design gate (design-canvas)\n0 open comments" [label="yes"];
+    "Meaningful UI work?" -> "Write unified spec" [label="no"];
+    "UI-design gate (design-canvas)\n0 open comments" -> "Write unified spec" [label="deck approved"];
     "Write unified spec" -> "Spec self-review\n(fix inline)";
     "Spec self-review\n(fix inline)" -> "User reviews spec\nand chooses handoff?";
     "User reviews spec\nand chooses handoff?" -> "Write unified spec" [label="changes requested"];
@@ -232,6 +245,17 @@ is the whole process.
 
 ## After the Design (architectural path)
 
+**UI-design gate (`design-canvas`)** — after the design is approved and before writing the spec:
+
+*Meaningful UI work* means new or reshaped screens or routes, multi-state user flows, layouts, dialogs or drawers, responsive breakpoint changes, or new design-system primitives. Skip the gate for backend, CLI, and infrastructure work, and for trivial copy or single-token fixes.
+
+1. Invoke `design-canvas` and iterate until the user approves the deck with `0` open review comments.
+2. Embed the deck's `## Design Reference` block in the spec, and commit a tracked feature deck with it.
+3. Put every Kit Gap in `Seams & Interfaces` and give it its own `### Task N:` block in `Build Order`, ahead of the screen tasks that consume it.
+4. Schedule the removal of ephemeral feature decks (`Retention: Prune on PR merge`, `keep !== true`) as the final `### Task N:` block of `Build Order` (export any PNGs the PR needs first), unless `docs/agents/design-canvas.md` says otherwise. An untracked Tier 3 deck under `tmp/` needs no task.
+
+Authoring a deck is design work, not implementation. A Tier 2 canvas scaffold is source code: it is the one thing allowed ahead of spec approval, only after the user says yes to it in `design-canvas`, limited to dev-only files in its own commit or PR.
+
 **Spec location and format:**
 
 - If the repository defines a spec path and template (for example in `AGENTS.md` or `docs/prs/README.md`, such as `docs/prs/PR-NN-*.md`), follow that path and template.
@@ -240,7 +264,7 @@ is the whole process.
 
 **Unified Spec Sections:**
 
-The written spec is the sole build document — there is no separate implementation-plan step. Include standard design sections (objective, architecture/schema/API contracts, files, testing, acceptance criteria) plus these three sections in every architectural spec:
+The written spec is the sole build document — there is no separate implementation-plan step. Include standard design sections (objective, architecture/schema/API contracts, files, testing, acceptance criteria) plus these three sections in every architectural spec (and `## Design Reference` when the UI-design gate applied):
 
 1. **Seams & Interfaces:**
    - Verified existing helpers, modules, and types to reuse (checked directly against the codebase — exact file paths and symbol names).
@@ -259,6 +283,7 @@ After writing the spec document, look at it with fresh eyes:
 3. **Seams & interfaces check:** Were all reused helpers verified in the repo? Do `### Task N:` consumes/produces signatures match across tasks?
 4. **Review focus coverage:** Is every item listed in `Review Focus` pinned to a test in the owning task?
 5. **Scope & ambiguity check:** Is this focused enough for a single build, and is every requirement unambiguous?
+6. **UI check (meaningful UI work only):** Is `## Design Reference` present and complete, with `0` open review comments? Is every Kit Gap owned by a task that precedes its consumers? Is cleanup of a tracked ephemeral deck (`Prune on PR merge`) scheduled?
 
 Fix any issues inline. No need to re-review — just fix and move on.
 
