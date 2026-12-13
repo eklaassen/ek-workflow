@@ -1,7 +1,7 @@
 {
   "name": "ek-workflow",
   "version": "1.0.0",
-  "description": "Vendor-neutral collection of 20 agent workflow skills with an interactive installer",
+  "description": "Vendor-neutral collection of 22 agent workflow skills with an interactive installer",
   "type": "module",
   "license": "MIT",
   "author": "Elliott Klaassen",

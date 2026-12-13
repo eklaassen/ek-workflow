@@ -25,6 +25,11 @@ Subagent (general-purpose):
     Global constraints, seams, and review-focus invariants from the spec that bind this task:
     [SPEC_CONSTRAINTS]
 
+    If those constraints include a `## Design Reference` or design-system
+    rules, they are requirements: a missing artboard state, an unhonoured
+    settled decision, a Kit Gap worked around inside a screen instead of
+    built in the kit, or a broken token or wrapper rule fails spec compliance.
+
     ## What the Implementer Claims They Built
 
     Read the implementer's report: [REPORT_FILE]
@@ -193,7 +198,10 @@ Subagent (general-purpose):
   prints the path; same file the implementer worked from)
 - `[SPEC_CONSTRAINTS]` — the binding requirements copied verbatim from
   the spec's contracts, `Seams & Interfaces`, and `Review Focus` sections
-  (not process rules — those are already in this template)
+  (not process rules — those are already in this template). For UI tasks,
+  include the relevant `## Design Reference` entries (artboard IDs,
+  breakpoints, settled decisions, Kit Gaps, differences) and the `DESIGN.md` /
+  `docs/agents/design-canvas.md` styling and wrapper rules
 - `[REPORT_FILE]` — REQUIRED: the file the implementer wrote its detailed
   report to
 - `[BASE_SHA]` — commit before this task

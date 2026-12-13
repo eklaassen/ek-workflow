@@ -33,7 +33,7 @@ Look for the originating spec, in this order:
 
 ### 3. Identify the standards sources
 
-Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
+Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list. So must `DESIGN.md` and `docs/agents/design-canvas.md` when present: they cover token and wrapper usage, inline-style and import guards, and keeping dev-only design-canvas code out of production bundles.
 
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 
@@ -70,6 +70,7 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 - The diff command and commit list.
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+- When the spec contains a `## Design Reference`, add to the brief: "Also check (d) the Design Reference: every listed artboard, breakpoint, and state is covered by the implementation; settled decisions are honoured; each Kit Gap is built in the kit, not worked around ad hoc in a route or screen; departures are recorded under Differences; and an ephemeral feature deck (`Prune on PR merge`, `keep !== true`) is removed, unless `docs/agents/design-canvas.md` sets another retention rule."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 

@@ -1,8 +1,8 @@
 # ek-workflow
 
-A vendor-neutral collection of 20 agent workflow skills owned locally and linked (or copied) into whichever coding harnesses you use (**Claude Code**, **OpenCode**, **Antigravity**, **Hermes**, **Codex CLI**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Replit**, or `~/.agents/skills/`).
+A vendor-neutral collection of 22 agent workflow skills owned locally and linked (or copied) into whichever coding harnesses you use (**Claude Code**, **OpenCode**, **Antigravity**, **Hermes**, **Codex CLI**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Replit**, or `~/.agents/skills/`).
 
-No single agent vendor owns the workflow: you maintain one canonical repository and link it into every tool on your machine. All 20 skills degrade gracefully on harnesses without subagent support.
+No single agent vendor owns the workflow: you maintain one canonical repository and link it into every tool on your machine. All 22 skills degrade gracefully on harnesses without subagent support.
 
 ## Core Workflow
 
@@ -15,6 +15,8 @@ No single agent vendor owns the workflow: you maintain one canonical repository 
      - **Seams & Interfaces** (verified helpers to reuse + exported signatures)
      - **Build Order** (`### Task N:` blocks with files, interfaces, and covering tests)
      - **Review Focus** (3–5 subtle inputs, races, or failure modes to pin with tests)
+     - **Design Reference** (meaningful UI work only; see the UI-design gate below)
+   - **UI-design gate:** before a spec for new screens, flows, layouts, dialogs, responsive changes, or new components is written, `/design-canvas` settles a multi-artboard deck with you until no review comments are open. It starts from the repo's `DESIGN.md` (`/design-system` extracts or creates one). The resulting `## Design Reference` goes into the spec, and `sdd` and code review check the build against it.
 3. **3-Way Handoff:**
    - **Subagent-driven (`/sdd`)** — isolated worktree, fresh implementer + task reviewer per `### Task N:` block, final branch review, and PR handoff.
    - **Direct / Native** — sequential TDD in the current session followed by review.
@@ -53,7 +55,7 @@ cd ~/projects/ek-workflow
 ./install.sh
 ```
 
-The wizard walks through **Scope** (Global vs Project/Replit), auto-detected **Harnesses** (`~/.claude`, `~/.config/opencode`, `~/.gemini/config`, `~/.hermes/skills`, `~/.codex`, `~/.cursor`, `~/.copilot`, `~/.windsurf`, plus opt-in `~/.agents/skills/`), **Skills** (all 20 or individual multi-select), and **Method** (Symlink vs Copy). Press `Enter` through the steps to accept smart defaults.
+The wizard walks through **Scope** (Global vs Project/Replit), auto-detected **Harnesses** (`~/.claude`, `~/.config/opencode`, `~/.gemini/config`, `~/.hermes/skills`, `~/.codex`, `~/.cursor`, `~/.copilot`, `~/.windsurf`, plus opt-in `~/.agents/skills/`), **Skills** (all 22 or individual multi-select), and **Method** (Symlink vs Copy). Press `Enter` through the steps to accept smart defaults.
 
 **Non-interactive CLI flags:**
 
@@ -84,14 +86,14 @@ git clone --depth 1 https://gitlab.com/eklaassen/ek-workflow.git /tmp/ek-workflo
 
 Alternative: you can also install via skills.sh with `npx skills add eklaassen/ek-workflow`.
 
-## Included Skills (20)
+## Included Skills (22)
 
 | Group | Skills | Purpose |
 | --- | --- | --- |
-| **Design & Interview** | `brainstorm`, `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`, `codebase-design` | Classify scope, run design-tree interviews, maintain glossary/ADRs, design deep modules |
+| **Design & Interview** | `brainstorm`, `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`, `codebase-design`, `design-system`, `design-canvas` | Classify scope, run design-tree interviews, maintain glossary/ADRs, design deep modules, define `DESIGN.md`, review UI on artboards before building |
 | **Execution & Lifecycle** | `sdd`, `using-git-worktrees`, `tdd`, `verification-before-completion`, `finishing-a-development-branch` | Execute unified specs task-by-task, isolate branches, enforce red-green TDD and fresh verification |
 | **Review & Delivery** | `requesting-code-review`, `code-review`, `pr` | Subagent diff reviews, two-axis Standards + Spec reviews, structured PR bodies |
-| **Debug, Research & Utilities** | `diagnosing-bugs`, `improve-codebase-architecture`, `research`, `handoff`, `wizard`, `visual-companion` | Root-cause debugging, refactoring proposals, source research, session handoffs, setup wizards, standalone HTML browser companion |
+| **Debug, Research & Utilities** | `diagnosing-bugs`, `improve-codebase-architecture`, `research`, `handoff`, `wizard`, `visual-companion` | Root-cause debugging, refactoring proposals, source research, session handoffs, setup wizards, browser companion for non-UI diagrams and visual option cards |
 
 ## Upstream Credits
 
