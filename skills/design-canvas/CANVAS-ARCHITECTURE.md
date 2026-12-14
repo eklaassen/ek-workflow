@@ -170,7 +170,7 @@ API:
 
 A dev server is reachable from any page open in the same browser. On every mutating request:
 
-- Reject `Sec-Fetch-Site: cross-site`
+- Reject `Sec-Fetch-Site` values other than `same-origin` and `none`
 - If `Origin` is present, require a loopback host on the server's own port
 - Require `Content-Type: application/json` (except `DELETE`)
 - Cap the body size (64 KiB is plenty)
@@ -206,13 +206,13 @@ execFile(chrome, [
   '--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=2500',
   `--window-size=${board.width},${board.height}`,
   `--screenshot=${outFile}`,
-  `${origin}/canvas.html?frame=${board.id}&theme=${board.theme ?? theme}`,
+  `${origin}/canvas.html?frame=${board.id}&theme=${encodeURIComponent(board.theme ?? theme)}`,
 ], { timeout: 30_000 }, callback);
 
 execFile(chrome, [
   '--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=2500',
   `--print-to-pdf=${pdfFile}`,
-  `${origin}/canvas.html?print=${deck.id}&theme=${theme}`,
+  `${origin}/canvas.html?print=${deck.id}&theme=${encodeURIComponent(theme)}`,
 ], { timeout: 30_000 }, callback);
 ```
 

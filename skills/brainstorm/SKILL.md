@@ -37,7 +37,8 @@ note concise; its accuracy and the opportunity to correct it matter.
 
 <HARD-GATE>
 Before taking any implementation action, including invoking an
-implementation skill, writing product code, scaffolding, installing
+implementation skill, writing product code, scaffolding (except a
+user-approved dev-only Tier 2 `design-canvas` scaffold), installing
 product dependencies, or creating an external project, complete the
 selected path's prerequisites:
 

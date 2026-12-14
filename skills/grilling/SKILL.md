@@ -50,7 +50,7 @@ Applies before writing the unified spec when the feature has *meaningful UI work
 3. Put every Kit Gap in `Seams & Interfaces` and give it its own `### Task N:` block in `Build Order`, ahead of the screen tasks that consume it.
 4. Schedule the removal of ephemeral feature decks (`Retention: Prune on PR merge`, `keep !== true`) as the final `### Task N:` block of `Build Order` (export any PNGs the PR needs first), unless `docs/agents/design-canvas.md` says otherwise. An untracked Tier 3 deck under `tmp/` needs no task.
 
-Authoring a deck is design work, not product code.
+Authoring a deck is design work, not product code. A Tier 2 canvas scaffold is source code: it is the one thing allowed ahead of spec approval, only after the user says yes to it in `design-canvas`, limited to dev-only files in its own commit or PR.
 
 ### Spec Self-Review
 
