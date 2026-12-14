@@ -56,6 +56,10 @@ Board ids must match `/^[a-z0-9-]+$/`. `render(props)` returns the board's body 
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     header, .note, h2, .controls { display: none; }
     body { background: none; }
+    main { padding: 0; }
+    .row { display: block; margin: 0; }
+    .board { break-after: page; }
+    iframe { border: 0; }
   }
 </style>
 </head>

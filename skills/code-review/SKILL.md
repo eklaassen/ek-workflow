@@ -70,7 +70,7 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 - The diff command and commit list.
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
-- When the spec contains a `## Design Reference`, add to the brief: "Also check (d) the Design Reference: every listed artboard, breakpoint, and state is covered by the implementation; settled decisions are honoured; each Kit Gap is built in the kit, not worked around ad hoc in a route or screen; departures are recorded under Differences; and an ephemeral feature deck (`Prune on PR merge`, `keep !== true`) is removed, unless `docs/agents/design-canvas.md` sets another retention rule."
+- When the spec contains a `## Design Reference`, add to the brief: "Also check (d) the Design Reference: every listed artboard, breakpoint, and state is covered by the implementation; settled decisions are honoured; each Kit Gap is built in the kit, not worked around ad hoc in a route or screen; departures are recorded under Differences; and a tracked ephemeral feature deck (`Prune on PR merge`, `keep !== true`) is removed, unless `docs/agents/design-canvas.md` sets another retention rule."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 

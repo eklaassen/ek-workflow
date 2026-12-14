@@ -73,7 +73,7 @@ Subagent (general-purpose):
       decisions, Kit Gaps built in the kit, documented differences?
     - Does it follow `DESIGN.md` and the repo's kit wrappers, with no
       hardcoded values that bypass tokens?
-    - Are ephemeral canvas decks (`Prune on PR merge`, `keep !== true`)
+    - Are tracked ephemeral canvas decks (`Prune on PR merge`, `keep !== true`)
       removed, unless `docs/agents/design-canvas.md` says otherwise?
     - Is dev-only canvas code absent from the production bundle?
 

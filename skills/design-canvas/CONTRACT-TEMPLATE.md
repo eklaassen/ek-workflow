@@ -59,7 +59,8 @@ Fill `deck.handoff` (`briefPath?`, `decisions`, `kitGaps`, `differences?`) on ev
 ## Export
 
 - **Browser:** open the print view and use the print dialog
-- **Headless Chrome:** `<export command> -- <deckId> [--theme=<theme>] [--format=png|pdf|all]`. Set `CHROME_BIN` if Chrome is not found
+- **Toolbar / API:** `POST /__canvas/export` `{ deckId, theme, format }` (`200 { outputDir, files }`, `501` without Chrome)
+- **Headless Chrome CLI:** `<export command> -- <deckId> [--theme=<theme>] [--format=png|pdf|all]`. Set `CHROME_BIN` if Chrome is not found
 
 ## Dev-only isolation
 

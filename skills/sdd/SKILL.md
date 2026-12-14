@@ -351,7 +351,8 @@ needed.
 - The spec-constraints block you hand the reviewer is its attention
   lens. Copy the binding requirements verbatim from the spec's contracts,
   `Seams & Interfaces`, `Review Focus`, and (for UI tasks) `## Design Reference`
-  sections: exact values, exact
+  sections — plus the styling and wrapper rules from `DESIGN.md` and
+  `docs/agents/design-canvas.md` when present: exact values, exact
   formats, and the stated relationships between components ("same layout as X",
   "matches Y"). The reviewer's template already carries the process rules (YAGNI,
   test hygiene, review method) — this block is for what THIS project's spec demands.
