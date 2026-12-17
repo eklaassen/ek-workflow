@@ -93,7 +93,7 @@ Alternative: you can also install via skills.sh with `npx skills add eklaassen/e
 | **Design & Interview** | `brainstorm`, `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`, `codebase-design`, `design-system`, `design-canvas` | Classify scope, run design-tree interviews, maintain glossary/ADRs, design deep modules, define `DESIGN.md`, review UI on artboards before building |
 | **Execution & Lifecycle** | `sdd`, `using-git-worktrees`, `tdd`, `verification-before-completion`, `finishing-a-development-branch` | Execute unified specs task-by-task, isolate branches, enforce red-green TDD and fresh verification |
 | **Review & Delivery** | `requesting-code-review`, `code-review`, `pr` | Subagent diff reviews, two-axis Standards + Spec reviews, structured PR bodies |
-| **Debug, Research & Utilities** | `diagnosing-bugs`, `improve-codebase-architecture`, `research`, `handoff`, `wizard`, `visual-companion` | Root-cause debugging, refactoring proposals, source research, session handoffs, setup wizards, browser companion for non-UI diagrams and visual option cards |
+| **Debug, Research & Utilities** | `diagnose`, `improve-codebase-architecture`, `research`, `handoff`, `wizard`, `visual-companion` | Root-cause diagnosis ending at an approved report (then `tdd`, then verification), refactoring proposals, source research, session handoffs, setup wizards, browser companion for non-UI diagrams and visual option cards |
 
 ## Upstream Credits
 

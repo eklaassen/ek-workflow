@@ -1,11 +1,13 @@
 ---
-name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+name: diagnose
+description: Diagnosis loop for hard bugs and performance regressions that ends at an approved diagnosis report, never a fix. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
 ---
 
-# Diagnosing Bugs
+# Diagnose
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
+
+This skill ends at an **approved diagnosis report**. It never writes a regression test or a fix: those belong to `tdd`, which starts from the report, and the last step runs `verification-before-completion`. Each stage can run in its own session.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
@@ -79,7 +81,7 @@ Confirm:
 
 Once it's red, shrink the repro to the **smallest scenario that still goes red**. Cut inputs, callers, config, data, and steps **one at a time**, re-running the loop after each cut, and keep only what's load-bearing for the failure.
 
-Why bother: a minimal repro shrinks the hypothesis space in Phase 3 (fewer moving parts left to suspect) and becomes the clean regression test in Phase 5.
+Why bother: a minimal repro shrinks the hypothesis space in Phase 3 (fewer moving parts left to suspect) and becomes the clean regression test that `tdd` writes from the Phase 5 report.
 
 Done when **every remaining element is load-bearing**: removing any one of them makes the loop go green.
 
@@ -111,28 +113,19 @@ Tool preference:
 
 **Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
 
-## Phase 5: Fix + regression test
+## Phase 5: Report and gate
 
-Write the regression test **before the fix**, but only if there is a **correct seam** for it.
+You now know the cause. Hand it over; do not fix it.
 
-A correct seam is one where the test exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (single-caller test when the bug needs multiple callers, unit test that can't replicate the chain that triggered the bug), a regression test there gives false confidence.
+1. **Clean up first.** Remove every `[DEBUG-...]` probe and prove it with a `grep` of the prefix. Delete throwaway harnesses, or move them to a clearly marked place and name that place in the report. Instrumentation never crosses a session boundary.
+2. **Choose the form.**
+   - **Light path (in chat):** exactly one hypothesis was confirmed and the fix touches one seam. Post the report in chat, using the same headings, a sentence or two each.
+   - **Full path (a file):** anything else, or anything that must cross a session. Write it to the path the repo defines (check `AGENTS.md`, `CLAUDE.md`, `docs/`); otherwise `docs/diagnoses/YYYY-MM-DD-<slug>.md`. Commit it on the working branch.
+3. **Write the report** from [REPORT-TEMPLATE.md](REPORT-TEMPLATE.md). Redact first (see **Redact**).
+4. **Stop.** Do not write a test or a fix. Wait for an explicit yes. A yes approves the report and its proposed seam. If the user changes the seam or the fix direction, update the report and ask again. The light path is gated the same way.
 
-**If no correct seam exists, that itself is the finding.** Note it. The codebase architecture is preventing the bug from being locked down. Flag this for the next phase.
+### Proposed seam
 
-If a correct seam exists:
+A correct seam is one where a test exercises the **real bug pattern** as it occurs at the call site. If the only available seam is too shallow (a single-caller test when the bug needs multiple callers, a unit test that cannot replicate the chain that triggered the bug), a regression test there gives false confidence.
 
-1. Turn the minimised repro into a failing test at that seam.
-2. Watch it fail. If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.
-3. Apply the fix.
-4. Watch it pass.
-5. Re-run the Phase 1 feedback loop against the original (un-minimised) scenario.
-
-## Phase 6: Cleanup
-
-Required before declaring done:
-
-- [ ] Original repro no longer reproduces (re-run the Phase 1 loop)
-- [ ] Regression test passes (or absence of seam is documented)
-- [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
-- [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
-- [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
+**If no correct seam exists, that itself is the finding.** Say so in the report: the architecture is preventing the bug from being locked down. `tdd` stops and raises it before writing any test.

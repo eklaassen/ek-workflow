@@ -36,3 +36,19 @@ When the shape of that interface is itself in question (how deep the module is, 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+
+## Starting from a diagnosis report
+
+If you are given a diagnosis report (from the `diagnose` skill), read it before anything else. Without one, none of this applies and the skill works as above.
+
+- The seam under test is the report's **Proposed seam**. The user's approval of the report counts as the seam confirmation, so do not ask again unless the seam has to change.
+- If the report says `No correct seam exists`, stop. Raise it with the user before writing any test.
+- The test is the report's **Minimal repro** turned into a failing test at that seam. Watch it fail for the right reason, then apply the fix and watch it pass. Re-run the report's **Red command** against the original scenario.
+
+## When the slice is green
+
+If the work came from a diagnosis report, finish in this order:
+
+1. Run `verification-before-completion` against the report's **Verification** list, and fill in the regression test command there first.
+2. Delete the report file and commit the deletion. Skip this when the report was posted in chat.
+3. Put the report's **Root cause** in the commit message, so the next debugger learns from it.
