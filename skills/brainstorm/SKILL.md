@@ -137,7 +137,7 @@ your path and complete them in order.
 5. **Implement** — proceed with the normal development workflow (TDD applies); no spec file
 
 **Architectural:**
-1. **Explore project context** — check files, docs, recent commits, and existing helpers/seams
+1. **Explore project context** — dispatch an `Explore` sub-agent (see **Delegating exploration**) for files, docs, recent commits, and existing helpers/seams; read only its report
 2. **Run `grilling` interview** — invoke the `grilling` skill to map the design tree in rounds (looking up repo/environment facts yourself rather than asking the user) until the frontier is empty and shared understanding is confirmed
 3. **Propose 2-3 approaches** — with trade-offs and your recommendation (skip if already settled during `grilling`)
 4. **Present design** — in sections scaled to their complexity, get user approval after each section
@@ -215,6 +215,15 @@ is the whole process.
   - **Architectural:** invoke the `grilling` skill to map the design tree in rounds (asking the full settled frontier per round with recommended answers, and looking up facts yourself) until the frontier is empty and shared understanding is confirmed.
   - **Bounded:** ask a few concise clarifying questions (one at a time, preferring multiple choice) before presenting the short in-chat design.
 - Focus on understanding: purpose, constraints, success criteria
+
+**Delegating exploration (architectural path):**
+
+Raw file reads stay in this conversation and are re-billed as cache input on every later turn. Keep them out: dispatch an `Explore` sub-agent (breadth "medium", "very thorough" only for a cross-cutting change) and work from its report.
+
+- The brief states the goal in one or two sentences and asks for a report of at most ~400 words: relevant files with `file:line`, existing helpers and types with exact signatures, conventions to follow, and anything surprising. No file dumps.
+- Run it in parallel with your first intent question to the user; don't block on it.
+- Treat the report as a map, not a source of truth. Before a signature, path, or symbol goes into `Seams & Interfaces`, verify it with a direct read.
+- Spike and bounded paths stay inline when a few targeted reads settle it; delegate only if the search turns broad.
 
 **Exploring approaches:**
 
